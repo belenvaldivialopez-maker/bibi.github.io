@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EDTECH - Soluciones tecnológicas educativas con tablets de última generación y IA para colegios en Chile.">
+    <meta name="keywords" content="tablets educativas, tecnología educativa, IA en educación, arriendo tablets, aulas digitales Chile">
+    <title>EDTECH - Tablets para la Educación del Futuro</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #40b3ff;
+            --accent: #08f1ff;
+            --surface: rgba(8, 18, 36, 0.94);
+            --surface-strong: rgba(10, 20, 40, 0.98);
+            --text: #edf5ff;
+            --muted: #9db4d8;
+            --border: rgba(64, 179, 255, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', system-ui, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(255, 45, 85, 0.20), transparent 17%),
+                radial-gradient(circle at 80% 18%, rgba(0, 255, 140, 0.18), transparent 16%),
+                radial-gradient(circle at 45% 40%, rgba(0, 120, 255, 0.16), transparent 19%),
+                radial-gradient(circle at 30% 80%, rgba(255, 80, 80, 0.12), transparent 16%),
+                linear-gradient(180deg, #04040b 0%, #060814 42%, #02040b 100%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(255, 40, 80, 0.34), transparent 14%),
+                radial-gradient(circle at 75% 10%, rgba(0, 255, 140, 0.28), transparent 13%),
+                radial-gradient(circle at 35% 64%, rgba(0, 120, 255, 0.26), transparent 14%),
+                radial-gradient(circle at 88% 78%, rgba(255, 90, 90, 0.16), transparent 14%),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 120px 120px, 120px 120px, 140px 140px, 130px 130px, 100% 100%, 100% 100%;
+            background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+            opacity: 0.82;
+            z-index: -1;
+            filter: blur(0.4px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% -10%, rgba(64, 179, 255, 0.16), transparent 22%),
+                        radial-gradient(circle at 0% 80%, rgba(8, 241, 255, 0.08), transparent 16%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(3, 9, 24, 0.92);
+            border-bottom: 1px solid rgba(64, 179, 255, 0.12);
+            backdrop-filter: blur(18px);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .logo i {
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.9rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .hero {
+            min-height: calc(100vh - 90px);
+            padding: 140px 20px 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(3, 9, 24, 0.72), rgba(3, 9, 24, 0.78)),
+                        url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+            border-bottom: 1px solid rgba(64, 179, 255, 0.12);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 18% 22%, rgba(255, 70, 92, 0.26), transparent 15%),
+                        radial-gradient(circle at 82% 24%, rgba(0, 255, 140, 0.20), transparent 13%),
+                        radial-gradient(circle at 50% 54%, rgba(0, 120, 255, 0.16), transparent 20%),
+                        linear-gradient(180deg, rgba(2, 7, 20, 0.55), rgba(2, 7, 20, 0.92));
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(3rem, 5vw, 5rem);
+            line-height: 1.02;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            color: rgba(236, 246, 255, 0.82);
+            line-height: 1.9;
+        }
+
+        .btn {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.4rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #5cb5ff, #08f1ff);
+            color: #041921;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 26px 80px rgba(8, 136, 255, 0.28);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 90px rgba(8, 136, 255, 0.35);
+        }
+
+        section {
+            padding: 90px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-intro {
+            max-width: 860px;
+            margin: 0 auto 3rem;
+            color: rgba(232, 242, 255, 0.92);
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.85;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(64, 179, 255, 0.14);
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            color: #f7fbff;
+            font-size: clamp(2.3rem, 3vw, 3.6rem);
+            margin-bottom: 1.3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 999px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -24px;
+        }
+
+        .cards,
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card,
+        .product-card {
+            background: linear-gradient(180deg, rgba(15, 29, 56, 0.96), rgba(7, 15, 31, 0.94));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 32px 100px rgba(0, 0, 0, 0.18);
+            text-align: center;
+            backdrop-filter: blur(9px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover,
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(64, 179, 255, 0.35);
+            box-shadow: 0 34px 120px rgba(8, 136, 255, 0.18);
+        }
+
+        .card .mvv-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 1.4rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2f90ff, #07c7ff);
+            box-shadow: 0 20px 40px rgba(8, 136, 255, 0.2);
+        }
+
+        .card .mvv-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #f8fbff;
+            font-size: 1.4rem;
+            letter-spacing: 0.01em;
+        }
+
+        .card p {
+            color: rgba(221, 236, 255, 0.82);
+            line-height: 1.8;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 20px;
+            filter: saturate(1.08) contrast(1.1);
+        }
+
+        .product-card div {
+            padding: 1.8rem 0;
+        }
+
+        form {
+            background: rgba(4, 10, 22, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+            max-width: 720px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1.2rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: rgba(64, 179, 255, 0.7);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(225, 236, 255, 0.62);
+        }
+
+        button {
+            background: linear-gradient(135deg, #40b3ff, #08f1ff);
+            color: #041921;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(8, 136, 255, 0.22);
+        }
+
+        footer {
+            background: #030813;
+            color: var(--muted);
+            padding: 4rem 20px 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+            text-align: left;
+        }
+
+        .section-dark {
+            background: rgba(8, 18, 36, 0.96);
+            border-radius: 32px;
+            border: 1px solid rgba(64, 179, 255, 0.12);
+        }
+
+        .footer-grid h4 {
+            color: #f7fbff;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .footer-grid a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-grid a:hover {
+            color: #ffffff;
+        }
+
+        footer p {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.5rem;
+            font-size: 0.95rem;
+            color: rgba(227, 241, 255, 0.7);
+            margin: 0;
+        }
+
+        .contact-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #d9e8ff;
+            font-size: 1.3rem;
+            letter-spacing: 0.03em;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                padding: 120px 20px 70px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                height: calc(100vh - 80px);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                background: rgba(3, 9, 24, 0.98);
+                transition: left 0.3s ease;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cards,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 16px;
+            }
+
+            footer {
+                padding: 3rem 16px 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-tablet-alt"></i>
+                EDTECH
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                <li><a href="#mvv">Misión y Visión</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <h1>Tablets para la Educación del Futuro</h1>
+        <p>
+            EDTECH transforma el aprendizaje con tecnología de vanguardia. Soluciones completas para colegios, institutos y universidades en Chile.
+        </p>
+        <a href="#productos" class="btn">
+            Ver Nuestros Productos
+        </a>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos">
+        <h2>Quiénes Somos</h2>
+        <p class="section-intro">
+            EDTECH es una empresa chilena dedicada a la distribución y asesoría de tablets educativas de alto rendimiento.
+            Ayudamos a instituciones educativas a implementar tecnología que realmente impacte en el aprendizaje.
+        </p>
+    </section>
+
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+    <section id="mvv" class="section-dark">
+        <h2>Misión, Visión y Valores</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="mvv-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Misión</h3>
+                <p>Fomentar el correcto uso de las inteligencias artificiales como herramienta de aprendizaje en las aulas, mediante la implementación de tablets en recintos educacionales.</p>
+            </div>
+            <div class="card">
+                <div class="mvv-icon"><i class="fas fa-binoculars"></i></div>
+                <h3>Visión</h3>
+                <p>Innovar en la educación y adaptarla a los tiempos actuales, preparando a los estudiantes con las herramientas necesarias para su futuro profesional.</p>
+            </div>
+            <div class="card">
+                <div class="mvv-icon"><i class="fas fa-star"></i></div>
+                <h3>Valores</h3>
+                <p>Innovación • Calidad • Compromiso • Accesibilidad • Excelencia Educativa</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+        <h2>Productos y Servicios</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="c:\Users\rvald\Downloads\eYgkr.jpg" alt="Tablets Educativas con IA">
+                <div style="padding:1.8rem 0;">
+                    <h3>Arriendo de Tablets con IA</h3>
+                    <p>Tablets de alto rendimiento con software de inteligencia artificial, configuradas con regulaciones pedagógicas.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="c:\Users\rvald\Downloads\695a68c8f1d8a967cebe8593deed77ab.jpg" alt="Software Educacional">
+                <div style="padding:1.8rem 0;">
+                    <h3>Actualización e Innovación en Software</h3>
+                    <p>Servicio completo de actualización e implementación de software educativo con IA.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="c:\Users\rvald\Downloads\image.jpg" alt="Aulas Digitales">
+                <div style="padding:1.8rem 0;">
+                    <h3>Aulas Digitales Inteligentes</h3>
+                    <p>Implementación completa de infraestructura tecnológica para aulas modernas.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="c:\Users\rvald\Downloads\a8908580d295a5e3826437e0e60348d2.jpg" alt="Capacitación Docente">
+                <div style="padding:1.8rem 0;">
+                    <h3>Capacitación Docente</h3>
+                    <p>Programas de formación especializados para profesores en el uso de tablets y herramientas de IA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <h2>Contáctanos</h2>
+        <div class="contact-title">Cotizaciones</div>
+        <form id="contactForm">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <input type="tel" id="telefono" placeholder="Teléfono">
+            <textarea id="mensaje" rows="5" placeholder="Cuéntanos sobre tu proyecto educativo..." required></textarea>
+            <button type="submit">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: #111; color: #aaa; text-align: center; padding: 4rem 20px 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="margin-bottom: 2rem;">
+                <a href="https://wa.me/56912345678" style="color:white; font-size:1.9rem; margin:0 18px;"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="footer-grid">
+                <div>
+                    <h4 style="color:white; margin-bottom: 1rem;">EDTECH</h4>
+                    <p>Soluciones tecnológicas educativas con tablets e IA.</p>
+                </div>
+                <div>
+                    <h4 style="color:white; margin-bottom: 1rem;">Contacto</h4>
+                    <p>+56 9 3426 1031<br>
+                     info@edtech.cl<br>
+                     Machalì, Chile</p>
+                </div>
+                <div>
+                    <h4 style="color:white; margin-bottom: 1rem;">Enlaces</h4>
+                    <p><a href="#productos" style="color:#aaa; text-decoration:none;">Productos</a><br>
+                       <a href="#contacto" style="color:#aaa; text-decoration:none;">Cotizar</a></p>
+                </div>
+            </div>
+            
+            <p style="border-top: 1px solid #333; padding-top: 1.5rem; font-size: 0.9rem;">
+                &copy; 2026 EDTECH - Tablets para la Educación. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Formulario
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.');
+            this.reset();
+        });
+    </script>
+ <a href="https://wa.me/56934261031" 
+       target="_blank" 
+       style="position: fixed; bottom: 30px; right: 30px; background:#25D366; color: white; 
+              width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; 
+              justify-content: center; font-size: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); 
+              z-index: 10000; transition: 0.3s;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
