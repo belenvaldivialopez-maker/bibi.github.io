@@ -321,8 +321,91 @@
             filter: saturate(1.08) contrast(1.1);
         }
 
+        .product-image {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-image .price-hint {
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 1rem;
+            background: rgba(4, 10, 22, 0.86);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.7rem 0.9rem;
+            border-radius: 999px;
+            text-align: center;
+            border: 1px solid rgba(64, 179, 255, 0.32);
+            backdrop-filter: blur(8px);
+            font-size: 0.95rem;
+        }
+
         .product-card div {
             padding: 1.8rem 0;
+        }
+
+        .price-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 7, 20, 0.74);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem;
+            z-index: 2000;
+        }
+
+        .price-modal.active {
+            display: flex;
+        }
+
+        .price-card {
+            position: relative;
+            width: min(100%, 480px);
+            background: linear-gradient(180deg, rgba(15, 29, 56, 0.98), rgba(7, 15, 31, 0.98));
+            border: 1px solid rgba(64, 179, 255, 0.28);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 32px 100px rgba(0, 0, 0, 0.28);
+            text-align: center;
+        }
+
+        .price-card .eyebrow {
+            color: #5cb5ff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .price-card h3 {
+            color: #f8fbff;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .price-card p {
+            color: rgba(221, 236, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 0.6rem;
+        }
+
+        .price-card .close-btn {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            border: 0;
+            background: rgba(255, 255, 255, 0.09);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
         }
 
         form {
@@ -553,7 +636,10 @@
         <h2>Productos y Servicios</h2>
         <div class="products">
             <div class="product-card">
-                <img src="https://i.postimg.cc/MGQjW3sn/e-Ygkr.jpg" alt="Tablets Educativas con IA">
+                <div class="product-image" onclick="mostrarPrecioTablet()" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); mostrarPrecioTablet(); }">
+                    <img src="https://i.postimg.cc/MGQjW3sn/e-Ygkr.jpg" alt="Tablets Educativas con IA">
+                    <span class="price-hint">Ver precio referencial</span>
+                </div>
                 <div style="padding:1.8rem 0;">
                     <h3>Arriendo de Tablets con IA</h3>
                     <p>Tablets de alto rendimiento con software de inteligencia artificial, configuradas con regulaciones pedagógicas.</p>
@@ -561,7 +647,10 @@
             </div>
 
             <div class="product-card">
-                <img src="https://i.postimg.cc/3rDfs3Cr/695a68c8f1d8a967cebe8593deed77ab.jpg" alt="Software Educacional">
+                <a href="https://www.youtube.com/watch?v=9jK-NcRmVcw" target="_blank" rel="noopener noreferrer" class="product-image" style="display:block;">
+                    <img src="https://i.postimg.cc/3rDfs3Cr/695a68c8f1d8a967cebe8593deed77ab.jpg" alt="Software Educacional">
+                    <span class="price-hint">The Final Countdown</span>
+                </a>
                 <div style="padding:1.8rem 0;">
                     <h3>Actualización e Innovación en Software</h3>
                     <p>Servicio completo de actualización e implementación de software educativo con IA.</p>
@@ -569,7 +658,10 @@
             </div>
 
             <div class="product-card">
-                <img src="https://i.postimg.cc/vTzVJ10g/image.jpg" alt="Aulas Digitales">
+                <div class="product-image" onclick="mostrarEvaluacionAulas()" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); mostrarEvaluacionAulas(); }">
+                    <img src="https://i.postimg.cc/vTzVJ10g/image.jpg" alt="Aulas Digitales">
+                    <span class="price-hint">Ver evaluación inteligente</span>
+                </div>
                 <div style="padding:1.8rem 0;">
                     <h3>Aulas Digitales Inteligentes</h3>
                     <p>Implementación completa de infraestructura tecnológica para aulas modernas.</p>
@@ -666,6 +758,60 @@
         
     </div>
 </section>
+
+    <div id="priceModal" class="price-modal" onclick="cerrarPrecioTablet(event)">
+        <div class="price-card" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+            <button class="close-btn" type="button" onclick="cerrarPrecioTablet()">×</button>
+            <p class="eyebrow">Valor referencial</p>
+            <h3 id="priceTitle">Arriendo de tablets con IA</h3>
+            <p><strong>Mensual:</strong> $14.350 por tablet</p>
+            <p><strong>Anual:</strong> $300.000 por 30 unidades</p>
+        </div>
+    </div>
+
+    <div id="aulaModal" class="price-modal" onclick="cerrarEvaluacionAulas(event)">
+        <div class="price-card" role="dialog" aria-modal="true" aria-labelledby="aulaTitle">
+            <button class="close-btn" type="button" onclick="cerrarEvaluacionAulas()">×</button>
+            <p class="eyebrow">Evaluación inteligente</p>
+            <h3 id="aulaTitle">Aulas inteligentes</h3>
+            <p>Realizamos una evaluación inteligente de las aulas para identificar oportunidades de implementación de recursos tecnológicos que maximicen el aprendizaje en educación.</p>
+        </div>
+    </div>
+
+    <script>
+        function mostrarPrecioTablet() {
+            document.getElementById('priceModal').classList.add('active');
+        }
+
+        function cerrarPrecioTablet(event) {
+            const modal = document.getElementById('priceModal');
+            const isBackdrop = !event || event.target === modal || event.target.classList.contains('close-btn');
+
+            if (isBackdrop) {
+                modal.classList.remove('active');
+            }
+        }
+
+        function mostrarEvaluacionAulas() {
+            document.getElementById('aulaModal').classList.add('active');
+        }
+
+        function cerrarEvaluacionAulas(event) {
+            const modal = document.getElementById('aulaModal');
+            const isBackdrop = !event || event.target === modal || event.target.classList.contains('close-btn');
+
+            if (isBackdrop) {
+                modal.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                cerrarPrecioTablet();
+                cerrarEvaluacionAulas();
+            }
+        });
+    </script>
 
     <!-- CONTACTO -->
     <section id="contacto">
